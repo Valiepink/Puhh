@@ -13,26 +13,6 @@ repositories {
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
 }
-sourceSets {
-	client {
-		java.srcDirs = ["src/client/java"]
-		resources.srcDirs = ["src/client/resources"]
-		compileClasspath += sourceSets.main.compileClasspath
-		runtimeClasspath += sourceSets.main.runtimeClasspath
-	}
-}
-
-configurations {
-	clientImplementation {
-		extendsFrom implementation
-	}
-	clientCompileOnly {
-		extendsFrom compileOnly
-	}
-	clientRuntimeOnly {
-		extendsFrom runtimeOnly
-	}
-}
 loom {
 	splitEnvironmentSourceSets()
 
